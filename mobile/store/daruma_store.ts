@@ -21,6 +21,8 @@ export interface DarumaDraft {
 
 interface DarumaState {
   darumas: Daruma[];
+  // false until the darumas were read from storage once (the widget waits for it, so it does not show the empty state)
+  loaded: boolean;
   draft: DarumaDraft;
 
   load: () => Promise<void>;
@@ -45,6 +47,7 @@ const DEFAULT_DRAFT: DarumaDraft = {
 
 export const useDarumaStore = create<DarumaState>((set, get) => ({
   darumas: [],
+  loaded: false,
   draft: DEFAULT_DRAFT,
 
   load: async () => {
@@ -56,7 +59,7 @@ export const useDarumaStore = create<DarumaState>((set, get) => ({
     if (changed || migrated.changed) {
       await repo.saveAll(darumas);
     }
-    set({ darumas });
+    set({ darumas, loaded: true });
   },
 
   add: async (daruma: Daruma) => {

@@ -29,6 +29,42 @@
       "title": "Widget"
     }
   },
+  "widget": {
+    "empty": "Fissa un nuovo obiettivo nell'app",
+    "choose": "Scegli Daruma",
+    "choose_title": "Quale Daruma deve mostrare il widget?",
+    "automatic": "Automatico",
+    "automatic_text": "sempre il Daruma più recente",
+    "tutorial_button": "Come aggiungerlo",
+    "show": "Mostra nel widget",
+    "remove": "Rimuovi dal widget",
+    "tutorial": {
+      "android": {
+        "title": "Aggiungi il widget su Android",
+        "steps": [
+          "Tieni premuto un punto libero della schermata Home.",
+          "Tocca «Widget».",
+          "Cerca «Daruma» o scorri fino a trovarlo.",
+          "Tieni premuto il widget Daruma e trascinalo in un punto libero della schermata Home.",
+          "Scegli nell'app, in Profilo → Widget, quale Daruma mostra."
+        ],
+        "tip": "Su molti telefoni puoi anche tenere premuta l'icona dell'app e toccare «Widget». I nomi dei menu cambiano un po' a seconda del produttore."
+      },
+      "ios": {
+        "title": "Aggiungi il widget su iPhone",
+        "steps": [
+          "Tieni premuto un punto libero della schermata Home finché le app non si muovono.",
+          "Tocca «Modifica» in alto a sinistra e poi «Aggiungi widget» (nelle versioni di iOS meno recenti: il + in alto a sinistra).",
+          "Cerca «Daruma».",
+          "Tocca «Aggiungi widget» e trascinalo dove preferisci.",
+          "Tocca «Fine». Scegli nell'app, in Profilo → Widget, quale Daruma mostra."
+        ],
+        "tip": "Toccando il widget si apre il suo Daruma nell'app."
+      },
+      "switch_to_ios": "Istruzioni per iPhone",
+      "switch_to_android": "Istruzioni per Android"
+    }
+  },
   "home": {
     "your_darumas": "i tuoi Daruma",
     "empty": {

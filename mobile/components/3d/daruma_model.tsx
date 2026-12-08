@@ -156,7 +156,8 @@ function Turntable({ speed, dragging, tilt, entrance, darumaSize, children }: Tu
       const viewHeight = (view.height * MODEL_HEIGHT) / darumaSize;
       const hiddenOffset = ((MODEL_HEIGHT + viewHeight) / 2) * ENTRANCE_START_MARGIN;
       rise.current.position.y = -(1 - progress) * hiddenOffset;
-      rise.current.rotation.y = -(1 - progress) * ENTRANCE_TURNS * Math.PI * 2;    }
+      rise.current.rotation.y = -(1 - progress) * ENTRANCE_TURNS * Math.PI * 2;
+    }
   });
 
   // the wobble group sits at the pivot, so the daruma rocks on its bottom instead of spinning around its middle
@@ -249,7 +250,8 @@ export default function Daruma3D({ color, leftEye, rightEye, size, style, entran
               dragging={dragging}
               tilt={tilt}
               entrance={entrance}
-              darumaSize={size}            >
+              darumaSize={size}
+            >
               <DarumaModel color={color} leftEye={leftEye} rightEye={rightEye} />
             </Turntable>
             <ReadySignal onReady={onReady} />

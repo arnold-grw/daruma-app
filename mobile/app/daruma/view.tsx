@@ -7,6 +7,8 @@ import { DarumaInfoContent } from "@/components/modals/info_context";
 import { Text, TextInput } from '@/components/typography';
 import useTheme from "@/constants/theme";
 import { useDarumaStore } from "@/store/daruma_store";
+import { useWidgetStore } from "@/store/widget_store";
+import { WIDGET_RENDERING_AVAILABLE } from "@/utils/widget_bridge";
 import { formatDate, getDaysUntilDeadline } from "@/utils/date_formatter";
 import { localDateFormat } from "@/i18n/date_format";
 import { safeBack } from "@/utils/navigation";
@@ -38,6 +40,8 @@ export default function ViewDaruma() {
   const { darumaId } = useLocalSearchParams();
   const { updateNotes, updateGoal, delete: deleteDaruma, extendDeadline } = useDarumaStore()
   const daruma = useDarumaStore(state => state.darumas.find(d => d.id === darumaId));
+  const widgetSelectedId = useWidgetStore(state => state.selectedId);
+  const selectWidgetDaruma = useWidgetStore(state => state.select);
 
   const { colors } = useTheme();
   const { width: windowWidth } = useWindowDimensions();
@@ -77,6 +81,13 @@ export default function ViewDaruma() {
   const handleChangeGoal = async (newGoal: string) => {
     if (!daruma || !darumaId) return;
     await updateGoal(darumaId as string, newGoal);
+    setSheetOpen(false);
+  }
+
+  // "show in widget" pins this daruma; "remove from widget" goes back to the automatic choice (newest)
+  const handleToggleWidget = () => {
+    if (!daruma) return;
+    void selectWidgetDaruma(widgetSelectedId === daruma.id ? null : daruma.id);
     setSheetOpen(false);
   }
 
@@ -195,6 +206,8 @@ export default function ViewDaruma() {
           onConfirmDelete={handleDelete}
           onChangeGoal={handleChangeGoal}
           onClose={() => setSheetOpen(false)}
+          inWidget={widgetSelectedId === daruma.id}
+          onToggleWidget={WIDGET_RENDERING_AVAILABLE ? handleToggleWidget : undefined}
         />
       </BottomModal>
 

@@ -4,30 +4,15 @@
 
 # intro & tutorial sequence - maybe reset app button that deletes all data and leads you back to the intro
 
-# widget - home screen widget for iOS and Android with expo-widgets (no native code)
-  - concept: the widget only shows the image of one daruma, like a real daruma standing on a shelf
-    - no text: no daily updates needed, no problem with the font inside the widget
-  - image: render the 3D daruma offscreen to a PNG (same scene as in view: color, painted eyes, toon shading)
-    - expo-gl snapshot, saved in widgetsDirectory (shared between app and widget), shown with Image in the widget
-    - only re-render when the look changes: daruma created, second eye painted, other daruma selected
-  - tap opens the app with a deep link to the daruma view (darumaapp://daruma/view?darumaId=...)
-    - iOS: widgetURL modifier, check that back from the view leads to the tabs
-    - Android: deep link on tap is not documented, test it - fallback: tap just opens the app on home
-  - selection: one daruma for all widgets, same on iOS and Android
-    - default: the newest daruma
-    - view: in the "..." menu "show in widget", or "remove from widget" if it is the current one (falls back to newest)
-    - profile widget section: preview of the current widget image, daruma picker, button to a small tutorial
-    - tutorial: OS specific steps how to add the widget to the home screen
-  - fallbacks
-    - selected daruma burned: show the next newest daruma
-    - no daruma at all (also when the widget is set up before the first daruma): empty state "set a new goal", tap opens /daruma/new
-  - setup
-    - dev build needed (not Expo Go), iOS builds from Windows only via EAS, app groups need a paid Apple Developer account
-    - app.json: set ios.bundleIdentifier (prebuild fails without it), replace android.package com.anonymous.darumaapp
-    - expo-widgets plugin with enableAndroid, Android only supports some components (Image, Text, Column, Row, ...)
-    - layouts per OS with @expo/ui/swift-ui and @expo/ui/jetpack-compose
-    - widget code runs isolated: no hooks, no store, no imports - all data comes via updateSnapshot props
-  - first step: minimal widget in an Android dev build to test prebuild, build and the tap behaviour
+# widget - home screen widget for iOS and Android with expo-widgets (no native code) - implemented, untested on devices
+  - done: picture rendering (components/widget), selection + fallbacks, profile section, "..." menu entry, tutorial page, translations
+  - test on Android (dev build): picture shows, transparent background, updates after painting / selecting / burning
+    - GL snapshot upside down or not transparent? -> flip option in DarumaSnapshot / TRANSPARENT_BACKGROUND in widget_views.tsx
+  - Android: tapping the widget does nothing - expo-widgets has no "open app" action on Android (only iOS widgetURL)
+    - would need native code (config plugin) or a later expo-widgets version
+  - iOS: test with an EAS build (paid Apple Developer account for app groups), check widgetURL opens the daruma and back leads to the tabs
+  - before publishing: choose the final android.package and ios.bundleIdentifier (cannot be changed after the first release)
+  - it/ja/zh tutorial texts: check with native speakers
 
 
 ## MINOR
