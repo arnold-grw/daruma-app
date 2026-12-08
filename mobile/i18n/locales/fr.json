@@ -118,6 +118,7 @@
   },
   "view": {
     "not_found": "Daruma introuvable",
+    "back_home": "Retour à l'accueil",
     "notes_placeholder": "notes",
     "deadline": "Échéance : {{date}}",
     "last_day": "Dernier jour aujourd’hui",
@@ -149,6 +150,7 @@
     "confirm_title": "Ton daruma te plaît ?"
   },
   "intro": {
+    "title": "Daruma",
     "skip": "Passer",
     "start": "Commencer",
     "welcome": {

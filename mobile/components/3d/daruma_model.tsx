@@ -42,8 +42,6 @@ const TAP_IMPULSE = 150;
 const ENTRANCE_TURNS = 1;
 // entrance: extra distance below the view edge it starts from (1 = just hidden), room for its width while turning
 const ENTRANCE_START_MARGIN = 1.05;
-// entrance: wobble when it arrives (0 = none)
-const LANDING_IMPULSE = 100;
 
 /**
  * Reads the meshes from the loaded file. Their geometry is copied and moved/scaled,
@@ -135,17 +133,14 @@ interface TurntableProps {
   entrance?: SharedValue<number>;
   // height of the daruma on screen (px), to know how far below the view edge it has to start
   darumaSize: number;
-  // called once when the entrance reaches 1
-  onLanded?: () => void;
   children: ReactNode;
 }
 
 /** Turns its children around the vertical axis and tilts them sideways for the wobble. */
-function Turntable({ speed, dragging, tilt, entrance, darumaSize, onLanded, children }: TurntableProps) {
+function Turntable({ speed, dragging, tilt, entrance, darumaSize, children }: TurntableProps) {
   const turn = useRef<THREE.Group>(null);
   const wobble = useRef<THREE.Group>(null);
   const rise = useRef<THREE.Group>(null);
-  const landed = useRef(false);
 
   useFrame(({ size: view }) => {
     if (!turn.current || !wobble.current || !rise.current) return;
@@ -161,12 +156,7 @@ function Turntable({ speed, dragging, tilt, entrance, darumaSize, onLanded, chil
       const viewHeight = (view.height * MODEL_HEIGHT) / darumaSize;
       const hiddenOffset = ((MODEL_HEIGHT + viewHeight) / 2) * ENTRANCE_START_MARGIN;
       rise.current.position.y = -(1 - progress) * hiddenOffset;
-      rise.current.rotation.y = -(1 - progress) * ENTRANCE_TURNS * Math.PI * 2;
-      if (progress >= 1 && !landed.current) {
-        landed.current = true;
-        onLanded?.();
-      }
-    }
+      rise.current.rotation.y = -(1 - progress) * ENTRANCE_TURNS * Math.PI * 2;    }
   });
 
   // the wobble group sits at the pivot, so the daruma rocks on its bottom instead of spinning around its middle
@@ -213,7 +203,7 @@ interface Daruma3DProps extends DarumaModelProps {
   // the view is as wide as the screen (room for the wobble) and a bit higher than the daruma; style can change that
   style?: StyleProp<ViewStyle>;
   // optional entrance animation: 0 = hidden below the view, 1 = in place. Animate it from 0 to 1 (e.g. after onReady)
-  // and the daruma rises from below while turning to the front, then wobbles once
+  // and the daruma rises from below while turning to the front
   entrance?: SharedValue<number>;
   // called when the model and its textures have loaded and the daruma can be drawn
   onReady?: () => void;
@@ -259,9 +249,7 @@ export default function Daruma3D({ color, leftEye, rightEye, size, style, entran
               dragging={dragging}
               tilt={tilt}
               entrance={entrance}
-              darumaSize={size}
-              onLanded={() => applyImpulse(LANDING_IMPULSE)}
-            >
+              darumaSize={size}            >
               <DarumaModel color={color} leftEye={leftEye} rightEye={rightEye} />
             </Turntable>
             <ReadySignal onReady={onReady} />

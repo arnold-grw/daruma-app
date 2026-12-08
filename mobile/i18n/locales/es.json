@@ -118,6 +118,7 @@
   },
   "view": {
     "not_found": "No se encontró el daruma",
+    "back_home": "Volver al inicio",
     "notes_placeholder": "notas",
     "deadline": "Fecha límite: {{date}}",
     "last_day": "Hoy es el último día",
@@ -149,6 +150,7 @@
     "confirm_title": "¿Te gusta cómo quedó tu daruma?"
   },
   "intro": {
+    "title": "Daruma",
     "skip": "Omitir",
     "start": "Empezar",
     "welcome": {

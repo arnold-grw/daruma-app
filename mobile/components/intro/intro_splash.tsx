@@ -1,5 +1,5 @@
 // Title screen before the first intro page (app/intro.tsx): the 3D daruma rises from below while turning,
-// "Daruma" and its Japanese name glide in above it, then a start button appears. No progress bar, no action bar.
+// the title (translated, intro.title) glides in above it, then a start button appears. No progress bar, no action bar.
 import Daruma3D, { VIEW_HEIGHT_RATIO } from "@/components/3d/daruma_model";
 import { Text } from "@/components/typography";
 import { ANIMATION_DURATION, timing } from "@/constants/animations";
@@ -14,18 +14,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 // color of the daruma on the title screen
 const SPLASH_COLOR: DarumaColor = "red";
 // height of the daruma (px); on small screens at most this share of the screen height
-const DARUMA_SIZE = 300;
+const DARUMA_SIZE = 320;
 const DARUMA_MAX_HEIGHT_RATIO = 0.4;
-// the two title lines; the name is not translated
-const TITLE = "Daruma";
-const TITLE_JAPANESE = "だるま";
+// the title text comes from the translations (intro.title)
 const TITLE_FONT_SIZE = 52;
-const TITLE_JAPANESE_FONT_SIZE = 26;
-// how far (px) the title lines glide in sideways: "Daruma" from the left, the Japanese name from the right
+// how far (px) the title glides in from the left
 const TITLE_SLIDE_DISTANCE = 80;
-// delays (ms) after the model has loaded: title, Japanese name, start button
+// delays (ms) after the model has loaded: title, start button
 const TITLE_DELAY = 700;
-const TITLE_JAPANESE_DELAY = 950;
 const BUTTON_DELAY = 1700;
 // how far (px) the button moves up while it fades in
 const BUTTON_RISE = 20;
@@ -42,7 +38,6 @@ export default function IntroSplash({ onStart }: { onStart: () => void }) {
   // 0 -> 1 for each part of the animation
   const entrance = useSharedValue(0);
   const title = useSharedValue(0);
-  const titleJapanese = useSharedValue(0);
   const button = useSharedValue(0);
   // true once the model has loaded (or the timeout ran out): the animation starts and the button can be pressed
   const [ready, setReady] = useState(false);
@@ -56,17 +51,12 @@ export default function IntroSplash({ onStart }: { onStart: () => void }) {
     if (!ready) return;
     entrance.set(withTiming(1, timing(ANIMATION_DURATION.splashRise)));
     title.set(withDelay(TITLE_DELAY, withTiming(1, timing(ANIMATION_DURATION.splashTitle))));
-    titleJapanese.set(withDelay(TITLE_JAPANESE_DELAY, withTiming(1, timing(ANIMATION_DURATION.splashTitle))));
     button.set(withDelay(BUTTON_DELAY, withTiming(1, timing(ANIMATION_DURATION.splashButton))));
-  }, [ready, entrance, title, titleJapanese, button]);
+  }, [ready, entrance, title, button]);
 
   const titleStyle = useAnimatedStyle(() => ({
     opacity: title.get(),
     transform: [{ translateX: -(1 - title.get()) * TITLE_SLIDE_DISTANCE }],
-  }));
-  const titleJapaneseStyle = useAnimatedStyle(() => ({
-    opacity: titleJapanese.get(),
-    transform: [{ translateX: (1 - titleJapanese.get()) * TITLE_SLIDE_DISTANCE }],
   }));
   const buttonStyle = useAnimatedStyle(() => ({
     opacity: button.get(),
@@ -90,10 +80,7 @@ export default function IntroSplash({ onStart }: { onStart: () => void }) {
       <View style={{ flex: 1, pointerEvents: "box-none" }}>
         <View style={{ flex: 1, paddingTop: insets.top, justifyContent: "center", alignItems: "center", pointerEvents: "none" }}>
           <Animated.View style={titleStyle}>
-            <Text style={{ color: colors.text, fontSize: TITLE_FONT_SIZE, textAlign: "center" }}>{TITLE}</Text>
-          </Animated.View>
-          <Animated.View style={titleJapaneseStyle}>
-            <Text style={{ color: colors.primary, fontSize: TITLE_JAPANESE_FONT_SIZE, textAlign: "center" }}>{TITLE_JAPANESE}</Text>
+            <Text style={{ color: colors.text, fontSize: TITLE_FONT_SIZE, textAlign: "center" }}>{t("intro.title")}</Text>
           </Animated.View>
         </View>
 
@@ -105,9 +92,9 @@ export default function IntroSplash({ onStart }: { onStart: () => void }) {
               onPress={onStart}
               disabled={!ready}
               accessibilityRole="button"
-              style={{ paddingHorizontal: 40, height: 50, borderRadius: 8, backgroundColor: colors.primary, justifyContent: "center" }}
+              style={{ paddingHorizontal: 40, height: 50, borderRadius: 25, backgroundColor: colors.primary, justifyContent: "center" }}
             >
-              <Text style={{ color: colors.background, fontSize: 18 }}>{t("intro.start")}</Text>
+              <Text style={{ color: colors.background, fontSize: 24 }}>{t("intro.start")}</Text>
             </Pressable>
           </Animated.View>
         </View>

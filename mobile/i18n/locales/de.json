@@ -118,6 +118,7 @@
   },
   "view": {
     "not_found": "Daruma nicht gefunden",
+    "back_home": "Zurück zur Startseite",
     "notes_placeholder": "Notizen",
     "deadline": "Frist: {{date}}",
     "last_day": "Heute ist der letzte Tag",
@@ -149,6 +150,7 @@
     "confirm_title": "Bist du mit deinem Daruma zufrieden?"
   },
   "intro": {
+    "title": "Daruma",
     "skip": "Überspringen",
     "start": "Starten",
     "welcome": {

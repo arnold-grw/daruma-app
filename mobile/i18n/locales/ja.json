@@ -118,6 +118,7 @@
   },
   "view": {
     "not_found": "だるまが見つかりません",
+    "back_home": "ホームに戻る",
     "notes_placeholder": "メモ",
     "deadline": "期限：{{date}}",
     "last_day": "今日が最終日です",
@@ -149,6 +150,7 @@
     "confirm_title": "このだるまで完成にしますか？"
   },
   "intro": {
+    "title": "だるま",
     "skip": "スキップ",
     "start": "はじめる",
     "welcome": {

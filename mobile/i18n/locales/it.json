@@ -118,6 +118,7 @@
   },
   "view": {
     "not_found": "Daruma non trovato",
+    "back_home": "Torna alla home",
     "notes_placeholder": "note",
     "deadline": "Scadenza: {{date}}",
     "last_day": "Oggi è l’ultimo giorno",
@@ -149,6 +150,7 @@
     "confirm_title": "Ti piace il tuo Daruma?"
   },
   "intro": {
+    "title": "Daruma",
     "skip": "Salta",
     "start": "Inizia",
     "welcome": {
