@@ -5,6 +5,9 @@ import { Pressable, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+// space (px) between the cancel button and the confirm button
+const BUTTON_GAP = 15;
+
 interface Props {
   showConfirm?: boolean
   canConfirm?: boolean
@@ -31,7 +34,7 @@ export default function BottomActionBar({ showConfirm = true, canConfirm = true,
         width: "100%",
         height: 85 + insets.bottom,
         flexDirection: "row",
-        justifyContent: "space-between",
+        gap: BUTTON_GAP,
         paddingHorizontal: 30,
         paddingVertical: 20,
         paddingBottom: insets.bottom,
@@ -54,12 +57,14 @@ export default function BottomActionBar({ showConfirm = true, canConfirm = true,
         <Text style={{ color: colors.text, fontSize: 18}}>{cancelLabel ?? t("common.cancel")}</Text>
       </Pressable>
 
-      {/* Confirm */}
+      {/* Confirm: takes all the width the cancel button leaves, label centered */}
       {showConfirm && (
       <Pressable
         onPress={canConfirm ? onConfirm : undefined}
         disabled={!canConfirm || !canClick}
         style={{
+          flex: 1,
+          alignItems: "center",
           paddingHorizontal: 20,
           borderRadius: 8,
           height: 50,
