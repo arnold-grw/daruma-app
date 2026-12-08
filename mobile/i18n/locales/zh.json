@@ -118,6 +118,7 @@
   },
   "view": {
     "not_found": "找不到这个达摩",
+    "back_home": "返回首页",
     "notes_placeholder": "备注",
     "deadline": "截止日期：{{date}}",
     "last_day": "今天是最后一天",

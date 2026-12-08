@@ -29,6 +29,9 @@ const TITLE_TOP = 50;
 const BOTTOM_SPACE = 20;
 // on short screens the daruma shrinks so everything fits, but not below this size (then the page scrolls)
 const MIN_DARUMA_SIZE = 140;
+// "daruma not found" page: text size and the gap between the text and the home button
+const NOT_FOUND_FONT_SIZE = 24;
+const NOT_FOUND_GAP = 24;
 
 export default function ViewDaruma() {
 
@@ -95,8 +98,16 @@ export default function ViewDaruma() {
   const darumaBand = darumaSize * (VIEW_HEIGHT_RATIO - 1) / 2;
 
   if (!daruma) return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background }}>
-      <Text>{t("view.not_found")}</Text>
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: NOT_FOUND_GAP, paddingHorizontal: 30, backgroundColor: colors.background }}>
+      <Text style={{ fontSize: NOT_FOUND_FONT_SIZE, textAlign: "center" }}>{t("view.not_found")}</Text>
+      {/* back to the home screen (also if it is not in the history) */}
+      <Pressable
+        onPress={() => router.dismissTo("/")}
+        accessibilityRole="button"
+        style={{ paddingHorizontal: 30, height: 50, borderRadius: 8, backgroundColor: colors.primary, justifyContent: "center" }}
+      >
+        <Text style={{ color: colors.background, fontSize: 18 }}>{t("view.back_home")}</Text>
+      </Pressable>
     </View>
   )
 

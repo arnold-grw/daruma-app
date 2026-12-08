@@ -118,6 +118,7 @@
   },
   "view": {
     "not_found": "Daruma not found",
+    "back_home": "Back to home",
     "notes_placeholder": "notes",
     "deadline": "Deadline: {{date}}",
     "last_day": "Last day today",
