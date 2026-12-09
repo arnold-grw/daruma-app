@@ -88,7 +88,9 @@ export const useDarumaStore = create<DarumaState>((set, get) => ({
 
     await repo.add(newDaruma)
     const darumas = await repo.getAll()
-    set({ darumas, draft: DEFAULT_DRAFT })   //clean up draft after commit
+    // the draft stays until the flow is closed (app/daruma/new.tsx resets it on unmount);
+    // resetting it here would show the empty default daruma on the last step before the page changes
+    set({ darumas })
     return newDaruma.id
 
   },
