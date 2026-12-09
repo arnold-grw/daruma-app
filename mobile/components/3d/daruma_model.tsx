@@ -240,8 +240,10 @@ export default function Daruma3D({ color, leftEye, rightEye, size, style, entran
   return (
     <GestureDetector gesture={Gesture.Race(pan, tap)}>
       <View style={[{ width: windowWidth, height: size * VIEW_HEIGHT_RATIO }, style]}>
-        {/* flat: no tone mapping, so the colors stay as defined in daruma_colors */}
-        <Canvas flat camera={{ fov: FOV }}>
+        {/* flat: no tone mapping, so the colors stay as defined in daruma_colors.
+            pointerEvents none: the canvas has its own touch handler (PanResponder) that grabs every touch,
+            on Android this cancels the gestures above; the GestureDetector handles all touches */}
+        <Canvas flat camera={{ fov: FOV }} pointerEvents="none">
           <FitCamera size={size} />
           {/* no three.js lights: the toon material has its own light, see toon_settings.ts */}
           <Suspense fallback={null}>

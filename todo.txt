@@ -14,9 +14,9 @@
   - it/ja/zh tutorial texts: check with native speakers
 
 
-# 3D daruma on Android: tapping and rotating do nothing (since Gesture Handler 3 / SDK 58)
-  - components/3d/daruma_model.tsx still uses the deprecated Gesture.Pan() / Gesture.Tap() / Gesture.Race builder
-  - fix: move to the Gesture Handler 3 hooks (usePanGesture, useTapGesture, useCompetingGestures), JS only, no new build
+# 3D daruma on Android: tapping and rotating did nothing - fixed (Canvas pointerEvents none), test on the emulator and iOS
+  - cause: the R3F Canvas has its own PanResponder that grabs every touch, on Android this cancels the gesture handler
+  - later: move from the deprecated Gesture.Pan() / Tap() / Race builder to the Gesture Handler 3 hooks
   - also check the wiggle of the 2D cards on Android
 
 
