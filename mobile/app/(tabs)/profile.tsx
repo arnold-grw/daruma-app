@@ -14,8 +14,6 @@ import { useLanguageStore } from "@/store/language_store";
 import { LANGUAGES } from "@/constants/languages";
 import { CenterModal } from "@/components/modals/center_modal";
 import { resetApp } from "@/utils/reset_app";
-import { BottomModal } from "@/components/modals/bottom_modal";
-import { WidgetPickerContent } from "@/components/widget/widget_picker";
 import { WIDGET_RENDERING_AVAILABLE } from "@/utils/widget_bridge";
 
 export default function Profile() {
@@ -29,7 +27,6 @@ export default function Profile() {
   const setLanguage = useLanguageStore((s) => s.setLanguage);
   const { t } = useTranslation();
   const [confirmReset, setConfirmReset] = useState(false);
-  const [pickerOpen, setPickerOpen] = useState(false);
 
   const handleReset = async () => {
     setConfirmReset(false);
@@ -79,7 +76,7 @@ export default function Profile() {
               <SwapText index={4} style={{ color: colors.text, fontSize: 24, marginBottom: 12, marginTop: 50 }}>{t("profile.widget.title")}</SwapText>
               <View style={{ gap: 8 }}>
                 <Pressable
-                  onPress={() => setPickerOpen(true)}
+                  onPress={() => router.push("/widget_picker")}
                   style={{ padding: 14, borderRadius: 12, backgroundColor: colors.primary }}
                 >
                   <SwapText index={5} style={{ color: colors.background, fontSize: 16, textAlign: "center" }}>{t("widget.choose")}</SwapText>
@@ -131,10 +128,6 @@ export default function Profile() {
         </View>
         <View style={{ height: 120 }} />
       </ScrollView>
-
-      <BottomModal visible={pickerOpen} onClose={() => setPickerOpen(false)}>
-        <WidgetPickerContent onClose={() => setPickerOpen(false)} />
-      </BottomModal>
 
       {/* warning before the reset, built like the one before burning a daruma */}
       <CenterModal visible={confirmReset} onClose={() => setConfirmReset(false)}>

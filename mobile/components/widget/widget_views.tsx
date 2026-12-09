@@ -22,7 +22,7 @@ export const WIDGET_LOOK_VERSION = 6;
 // width : height of the 2D daruma, as on the cards (components/card.tsx)
 const DARUMA_ASPECT = 214 / 221;
 // all following values are shares of the picture size
-const CORNER_RATIO = 0.2;
+export const CORNER_RATIO = 0.2;
 const FONT_RATIO = 0.075;
 // space around the text in the box; the vertical one only matters once a long text makes the box grow
 const BOX_PADDING_X_RATIO = 0.1;
