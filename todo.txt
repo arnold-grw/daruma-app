@@ -4,15 +4,22 @@
 
 # intro & tutorial sequence - maybe reset app button that deletes all data and leads you back to the intro
 
-# widget - home screen widget for iOS and Android with expo-widgets (no native code) - implemented, untested on devices
+# widget - home screen widget for iOS and Android with expo-widgets (no native code) - implemented, works on the Android emulator
   - done: picture rendering (components/widget), selection + fallbacks, profile section, "..." menu entry, tutorial page, translations
-  - test on Android (dev build): picture shows, transparent background, updates after painting / selecting / burning
-    - GL snapshot upside down or not transparent? -> flip option in DarumaSnapshot / TRANSPARENT_BACKGROUND in widget_views.tsx
   - Android: tapping the widget does nothing - expo-widgets has no "open app" action on Android (only iOS widgetURL)
-    - would need native code (config plugin) or a later expo-widgets version
+    - fix: patch-package patch for ExpoWidgetsPeekWidget.kt (clickable root with actionStartActivity + the url prop), then a new dev build
+    - or wait for a later expo-widgets version
+  - Android: the widget picker shows the app icon instead of a preview - the expo-widgets config has no previewImage / previewLayout
+    - fix: own small config plugin that adds android:previewImage (a PNG in res/drawable) to the widget info XML, then a new dev build
   - iOS: test with an EAS build (paid Apple Developer account for app groups), check widgetURL opens the daruma and back leads to the tabs
   - before publishing: choose the final android.package and ios.bundleIdentifier (cannot be changed after the first release)
   - it/ja/zh tutorial texts: check with native speakers
+
+
+# 3D daruma on Android: tapping and rotating do nothing (since Gesture Handler 3 / SDK 58)
+  - components/3d/daruma_model.tsx still uses the deprecated Gesture.Pan() / Gesture.Tap() / Gesture.Race builder
+  - fix: move to the Gesture Handler 3 hooks (usePanGesture, useTapGesture, useCompetingGestures), JS only, no new build
+  - also check the wiggle of the 2D cards on Android
 
 
 ## MINOR
@@ -28,7 +35,7 @@
 
 # changeable order of Darumas, hold & drag to move
 
-# add russian/ukrainian?, portuguese, korean -- all optional, only when native speaker available
+# add russian/ukrainian?, portuguese, korean, arabic -- all optional, only when native speaker available
 
 # time specific greetings in profile?? fe: "Morning, early bird" - from 4:00 to 8:00
 
@@ -46,4 +53,4 @@
 
 # check ordner structure and file names
 
-# comments in english only
+# comments in english only - and only ones that are actually helpful

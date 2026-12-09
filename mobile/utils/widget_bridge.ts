@@ -21,6 +21,8 @@ let widgetModule: WidgetModule | null = null;
 function getWidget() {
   if (!WIDGETS_AVAILABLE) return null;
   widgetModule ??= require("@/widgets/daruma_widget") as WidgetModule;
+  // null here means the web stub was loaded instead of the .android/.ios file (see widgets/daruma_widget.tsx)
+  if (!widgetModule.darumaWidget) console.warn("Widget: the platform widget file was not loaded, the widget gets no picture");
   return widgetModule.darumaWidget;
 }
 

@@ -18,7 +18,7 @@
       "language": "言語"
     },
     "account": {
-      "title": "アカウント",
+      "title": "アプリ",
       "replay_intro": "イントロをもう一度見る",
       "reset": "アプリをリセット",
       "reset_confirm_title": "アプリをリセットしますか？",
@@ -30,9 +30,11 @@
     }
   },
   "widget": {
-    "empty": "アプリで新しい目標を立てよう",
+    "empty": "新しい目標を立てませんか？",
+    "due": "{{date}}まで",
     "choose": "だるまを選ぶ",
-    "choose_title": "ウィジェットにどのだるまを表示しますか？",
+    "choose_title": "だるまを選ぶ",
+    "choose_text": "ホーム画面のウィジェットに表示されます。",
     "automatic": "自動",
     "automatic_text": "いつもいちばん新しいだるま",
     "tutorial_button": "追加の方法",

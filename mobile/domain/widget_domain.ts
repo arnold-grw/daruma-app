@@ -25,12 +25,16 @@ export function getWidgetDaruma(darumas: Daruma[], selectedId: string | null): D
 
 /**
  * Everything the widget picture depends on, as one string. The picture is only rendered again when it changes,
- * so editing the goal or the notes does not render it again.
+ * so editing the notes does not render it again (changing the goal or the deadline does).
  * version: raise WIDGET_LOOK_VERSION (components/widget/widget_views.tsx) after changing the look.
  */
 export function getWidgetLookKey(daruma: Daruma | null, scheme: string, language: string, version: number) {
   if (!daruma) return ["empty", language, scheme, version].join("|");
   // the drawings only change when an eye is painted; their length is enough to notice that
   const eye = (drawing?: DrawingData) => (drawing ? JSON.stringify(drawing).length : 0);
-  return ["daruma", daruma.id, daruma.color, eye(daruma.leftEyeDrawing), eye(daruma.rightEyeDrawing), scheme, version].join("|");
+  // deadline and completion decide whether the box shows the date (format by language) or the goal
+  return [
+    "daruma", daruma.id, daruma.color, eye(daruma.leftEyeDrawing), eye(daruma.rightEyeDrawing),
+    daruma.deadline ?? "", daruma.isCompleted, daruma.goal, language, scheme, version,
+  ].join("|");
 }

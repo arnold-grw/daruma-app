@@ -18,7 +18,7 @@
       "language": "语言"
     },
     "account": {
-      "title": "账户",
+      "title": "应用",
       "replay_intro": "重新观看介绍",
       "reset": "重置应用",
       "reset_confirm_title": "要重置应用吗？",
@@ -30,9 +30,11 @@
     }
   },
   "widget": {
-    "empty": "在应用中设定一个新目标",
+    "empty": "准备好迎接新目标了吗？",
+    "due": "截止 {{date}}",
     "choose": "选择达摩",
-    "choose_title": "小组件要显示哪个达摩？",
+    "choose_title": "选择达摩",
+    "choose_text": "它会显示在主屏幕的小组件上。",
     "automatic": "自动",
     "automatic_text": "始终显示最新的达摩",
     "tutorial_button": "如何添加",

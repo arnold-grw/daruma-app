@@ -18,7 +18,7 @@
       "language": "Idioma"
     },
     "account": {
-      "title": "Cuenta",
+      "title": "App",
       "replay_intro": "Ver la intro otra vez",
       "reset": "Restablecer la app",
       "reset_confirm_title": "¿Restablecer la app?",
@@ -30,9 +30,11 @@
     }
   },
   "widget": {
-    "empty": "Ponte una nueva meta en la app",
+    "empty": "¿Te animas a una nueva meta?",
+    "due": "hasta el {{date}}",
     "choose": "Elegir Daruma",
-    "choose_title": "¿Qué Daruma debe mostrar el widget?",
+    "choose_title": "Elige un Daruma",
+    "choose_text": "Aparece en el widget de tu pantalla de inicio.",
     "automatic": "Automático",
     "automatic_text": "siempre el Daruma más nuevo",
     "tutorial_button": "Cómo añadirlo",

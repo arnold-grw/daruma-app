@@ -52,7 +52,11 @@ export function WidgetPickerContent({ onClose }: { onClose: () => void }) {
 
   return (
     <View style={{ gap: 12, paddingBottom: 150 }}>
-      <Text style={{ color: colors.text, fontSize: 18 }}>{t("widget.choose_title")}</Text>
+      {/* paddingRight: the title must not run under the ✕ of the sheet (like the reset warning in the profile) */}
+      <View style={{ gap: 4 }}>
+        <Text style={{ color: colors.text, fontSize: 18, paddingRight: 30 }}>{t("widget.choose_title")}</Text>
+        <Text style={{ color: colors.textSecondary }}>{t("widget.choose_text")}</Text>
+      </View>
       <ScrollView style={{ maxHeight: MAX_LIST_HEIGHT }} contentContainerStyle={{ gap: 8 }}>
         {row("auto", selectedId === null, () => choose(null), t("widget.automatic"), t("widget.automatic_text"))}
         {sortForPicker(darumas).map((d) =>

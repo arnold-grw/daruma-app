@@ -18,7 +18,7 @@
       "language": "Sprache"
     },
     "account": {
-      "title": "Account",
+      "title": "App",
       "replay_intro": "Intro erneut ansehen",
       "reset": "App zurücksetzen",
       "reset_confirm_title": "App zurücksetzen?",
@@ -30,9 +30,11 @@
     }
   },
   "widget": {
-    "empty": "Setze dir in der App ein neues Ziel",
+    "empty": "Bereit für ein neues Ziel?",
+    "due": "bis zum {{date}}",
     "choose": "Daruma wählen",
-    "choose_title": "Welchen Daruma soll das Widget zeigen?",
+    "choose_title": "Daruma wählen",
+    "choose_text": "Er erscheint im Widget auf deinem Startbildschirm.",
     "automatic": "Automatisch",
     "automatic_text": "immer der neueste Daruma",
     "tutorial_button": "So fügst du es hinzu",

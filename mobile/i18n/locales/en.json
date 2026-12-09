@@ -18,7 +18,7 @@
       "language": "Language"
     },
     "account": {
-      "title": "Account",
+      "title": "App",
       "replay_intro": "Watch intro again",
       "reset": "Reset app",
       "reset_confirm_title": "Reset the app?",
@@ -30,9 +30,11 @@
     }
   },
   "widget": {
-    "empty": "Set a new goal in the app",
+    "empty": "Ready for a new goal?",
+    "due": "until {{date}}",
     "choose": "Choose Daruma",
-    "choose_title": "Which Daruma should the widget show?",
+    "choose_title": "Choose a Daruma",
+    "choose_text": "It appears on your home screen widget.",
     "automatic": "Automatic",
     "automatic_text": "always the newest Daruma",
     "tutorial_button": "How to add it",

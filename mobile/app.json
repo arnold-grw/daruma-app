@@ -10,7 +10,8 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.darumaapp"
+      "bundleIdentifier": "com.anonymous.darumaapp",
+      "infoPlist": {}
     },
     "android": {
       "adaptiveIcon": {
@@ -53,7 +54,9 @@
               "displayName": "Daruma",
               "description": "Your Daruma on the home screen",
               "ios": {
-                "supportedFamilies": ["systemSmall"],
+                "supportedFamilies": [
+                  "systemSmall"
+                ],
                 "contentMarginsDisabled": true,
                 "initialLayout": "./widgets/daruma_widget.ios.tsx"
               },
@@ -73,6 +76,34 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ExpoWidgetsTarget",
+                  "bundleIdentifier": "com.anonymous.darumaapp.ExpoWidgetsTarget",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.anonymous.darumaapp"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "49e2eb5f-743a-4a9d-9b5a-f5595397ec8d"
+      }
+    },
+    "owner": "expo-papa"
   }
 }
