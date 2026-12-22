@@ -2,32 +2,64 @@
 
 ## MAJOR
 
-# widget - home screen widget for iOS and Android with expo-widgets (no native code) - implemented, works on the Android emulator
-  - done: picture rendering (components/widget), selection + fallbacks, profile section, "..." menu entry, tutorial page, translations
-  - Android: tapping the widget does nothing - expo-widgets has no "open app" action on Android (only iOS widgetURL)
-    - fix: patch-package patch for ExpoWidgetsPeekWidget.kt (clickable root with actionStartActivity + the url prop), then a new dev build
-    - or wait for a later expo-widgets version
-  - Android: the widget picker shows the app icon instead of a preview - the expo-widgets config has no previewImage / previewLayout
-    - fix: own small config plugin that adds android:previewImage (a PNG in res/drawable) to the widget info XML, then a new dev build
-  - iOS: test with an EAS build (paid Apple Developer account for app groups), check widgetURL opens the daruma and back leads to the tabs
-  - before publishing: choose the final android.package and ios.bundleIdentifier (cannot be changed after the first release)
+# widget (expo-widgets, works on the Android emulator)
+  - Android: tap does nothing -> patch-package for ExpoWidgetsPeekWidget.kt (clickable root, actionStartActivity + url) or wait for expo-widgets
+  - Android: picker shows the app icon -> small config plugin that adds android:previewImage to the widget info XML
+  - iOS: test with an EAS build (paid Apple account for app groups), widgetURL opens the daruma, back leads to the tabs
   - it/ja/zh tutorial texts: check with native speakers
 
 
-# 3D daruma on Android: tapping and rotating did nothing - fixed (Canvas pointerEvents none), test on the emulator and iOS
-  - cause: the R3F Canvas has its own PanResponder that grabs every touch, on Android this cancels the gesture handler
-  - later: move from the deprecated Gesture.Pan() / Tap() / Race builder to the Gesture Handler 3 hooks
-  - also check the wiggle of the 2D cards on Android
+# 3D daruma on Android: test tap/rotate on a real device and on iOS
+  - check the wiggle of the 2D cards on Android
+  - later: Gesture Handler 3 hooks instead of the deprecated Gesture.Pan() / Tap() / Race builder
 
 
-# app icon - square box in the background color with a red daruma in the middle (app.json still points to the expo placeholders)
-  - iOS icon.png: 1024x1024, square (the system rounds the corners), NOT transparent (App Store rejects alpha)
-  - Android adaptiveIcon: backgroundColor = app background color (background image can go),
-    foregroundImage 1024x1024 transparent, only the daruma, inside the safe zone (middle ~66%, daruma ~55-60% wide)
-  - optional: monochromeImage (daruma silhouette on transparent, Android 13+ themed icons), iOS dark/tinted variants
-  - splash screen (expo-splash-screen in app.json): background color + splash-icon.png to match, favicon.png for web
-  - idea: dev-only render screen that saves the 2D daruma as these PNGs (same technique as the widget picture)
-  - needs a new dev build to show up, Expo Go always shows its own icon
+# app icon + splash (app.json still points to the expo placeholders)
+  - square box in the background color with a red daruma in the middle
+  - iOS icon.png: 1024x1024, NOT transparent
+  - Android adaptiveIcon: backgroundColor = app background, foreground 1024x1024 transparent, daruma ~55-60% wide (safe zone)
+  - optional: monochromeImage (Android 13+ themed icons), iOS dark/tinted variants
+  - splash-icon.png + background color to match, favicon.png for web
+  - idea: render the PNGs from the own 2D daruma or the 3D model (see artwork license below)
+
+
+## RELEASE (Play Store)
+
+# app identity: final android.package / ios.bundleIdentifier (+ app group, widget target), cannot be changed after the first release
+  - display name instead of "daruma-app"; "Daruma: Goal Tracker" already exists -> own brand + "Daruma" in the store title
+  - check the name in Play/App Store, DPMA/EUIPO and domain
+
+# daruma artwork: silhouette + face outline are still from Flaticon (no logo use allowed)
+  - redraw them from the own Blender model / photos, at least for the app icon
+  - until then: Flaticon credit in the app
+
+# credits/about page: app version, Flaticon (if still needed), M PLUS Rounded 1c (OFL)
+
+# privacy policy URL (simple page, all data stays local) + Data safety form
+
+# code
+  - fix the expo lint errors (no-var in view.tsx, displayName in canvas/drawing_space, setState in the step_deadline effect)
+  - remove drawing_test / model_test routes or guard them with __DEV__ (reachable via deep link)
+  - error boundary around the 3D scenes (fallback to 2D)
+  - merge the widget branch (or ship 1.0 with the widget turned off)
+
+# data: schemaVersion field before real user data exists, export/import as backup
+
+# translations: only ship languages checked by native speakers (fr/es/it/ja?)
+
+# accessibility
+  - maxFontSizeMultiplier in the Text of typography.tsx, test large system font on small devices
+  - labels for icon buttons (✕, back, toolbar, tabs, "...") and daruma cards
+  - flags: language name as label (FR/IT look alike for color blind users)
+  - fill tool: 4th toolbar box with a full circle, tap fills the eye centered, undoable; screen reader action on the canvas
+
+# testing: preview APK on a real (low-end) Android device
+  - 3D/expo-gl, gestures, Android back in the flows (Android 15/16, predictive back is off), Accessibility Scanner
+
+# Play Console
+  - developer account (25$), new personal accounts need a closed test with 12 testers for 14 days -> start early
+  - production AAB via EAS, first upload manually, then eas submit (service account)
+  - store listing: 512 icon, 1024x500 feature graphic, screenshots, texts per language, content rating, target audience, ads
 
 
 ## MINOR
