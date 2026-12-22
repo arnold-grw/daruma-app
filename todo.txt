@@ -2,32 +2,32 @@
 
 ## MAJOR
 
-# intro & tutorial sequence - maybe reset app button that deletes all data and leads you back to the intro
+# widget - home screen widget for iOS and Android with expo-widgets (no native code) - implemented, works on the Android emulator
+  - done: picture rendering (components/widget), selection + fallbacks, profile section, "..." menu entry, tutorial page, translations
+  - Android: tapping the widget does nothing - expo-widgets has no "open app" action on Android (only iOS widgetURL)
+    - fix: patch-package patch for ExpoWidgetsPeekWidget.kt (clickable root with actionStartActivity + the url prop), then a new dev build
+    - or wait for a later expo-widgets version
+  - Android: the widget picker shows the app icon instead of a preview - the expo-widgets config has no previewImage / previewLayout
+    - fix: own small config plugin that adds android:previewImage (a PNG in res/drawable) to the widget info XML, then a new dev build
+  - iOS: test with an EAS build (paid Apple Developer account for app groups), check widgetURL opens the daruma and back leads to the tabs
+  - before publishing: choose the final android.package and ios.bundleIdentifier (cannot be changed after the first release)
+  - it/ja/zh tutorial texts: check with native speakers
 
-# widget - home screen widget for iOS and Android with expo-widgets (no native code)
-  - concept: the widget only shows the image of one daruma, like a real daruma standing on a shelf
-    - no text: no daily updates needed, no problem with the font inside the widget
-  - image: render the 3D daruma offscreen to a PNG (same scene as in view: color, painted eyes, toon shading)
-    - expo-gl snapshot, saved in widgetsDirectory (shared between app and widget), shown with Image in the widget
-    - only re-render when the look changes: daruma created, second eye painted, other daruma selected
-  - tap opens the app with a deep link to the daruma view (darumaapp://daruma/view?darumaId=...)
-    - iOS: widgetURL modifier, check that back from the view leads to the tabs
-    - Android: deep link on tap is not documented, test it - fallback: tap just opens the app on home
-  - selection: one daruma for all widgets, same on iOS and Android
-    - default: the newest daruma
-    - view: in the "..." menu "show in widget", or "remove from widget" if it is the current one (falls back to newest)
-    - profile widget section: preview of the current widget image, daruma picker, button to a small tutorial
-    - tutorial: OS specific steps how to add the widget to the home screen
-  - fallbacks
-    - selected daruma burned: show the next newest daruma
-    - no daruma at all (also when the widget is set up before the first daruma): empty state "set a new goal", tap opens /daruma/new
-  - setup
-    - dev build needed (not Expo Go), iOS builds from Windows only via EAS, app groups need a paid Apple Developer account
-    - app.json: set ios.bundleIdentifier (prebuild fails without it), replace android.package com.anonymous.darumaapp
-    - expo-widgets plugin with enableAndroid, Android only supports some components (Image, Text, Column, Row, ...)
-    - layouts per OS with @expo/ui/swift-ui and @expo/ui/jetpack-compose
-    - widget code runs isolated: no hooks, no store, no imports - all data comes via updateSnapshot props
-  - first step: minimal widget in an Android dev build to test prebuild, build and the tap behaviour
+
+# 3D daruma on Android: tapping and rotating did nothing - fixed (Canvas pointerEvents none), test on the emulator and iOS
+  - cause: the R3F Canvas has its own PanResponder that grabs every touch, on Android this cancels the gesture handler
+  - later: move from the deprecated Gesture.Pan() / Tap() / Race builder to the Gesture Handler 3 hooks
+  - also check the wiggle of the 2D cards on Android
+
+
+# app icon - square box in the background color with a red daruma in the middle (app.json still points to the expo placeholders)
+  - iOS icon.png: 1024x1024, square (the system rounds the corners), NOT transparent (App Store rejects alpha)
+  - Android adaptiveIcon: backgroundColor = app background color (background image can go),
+    foregroundImage 1024x1024 transparent, only the daruma, inside the safe zone (middle ~66%, daruma ~55-60% wide)
+  - optional: monochromeImage (daruma silhouette on transparent, Android 13+ themed icons), iOS dark/tinted variants
+  - splash screen (expo-splash-screen in app.json): background color + splash-icon.png to match, favicon.png for web
+  - idea: dev-only render screen that saves the 2D daruma as these PNGs (same technique as the widget picture)
+  - needs a new dev build to show up, Expo Go always shows its own icon
 
 
 ## MINOR
@@ -43,7 +43,7 @@
 
 # changeable order of Darumas, hold & drag to move
 
-# add russian/ukrainian?, portuguese, korean -- all optional, only when native speaker available
+# add russian/ukrainian?, portuguese, korean, arabic -- all optional, only when native speaker available
 
 # time specific greetings in profile?? fe: "Morning, early bird" - from 4:00 to 8:00
 
@@ -61,4 +61,4 @@
 
 # check ordner structure and file names
 
-# comments in english only
+# comments in english only - and only ones that are actually helpful

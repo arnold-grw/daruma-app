@@ -62,6 +62,7 @@ export default function NewDaruma() {
 
   useEffect(() => {
     setDraft({ color: 'red', goal: '', notes: '' });
+    // the draft is only reset when the flow is gone, so the last step never shows the empty default daruma
     return () => resetDraft();
   }, []);
 
@@ -99,7 +100,6 @@ export default function NewDaruma() {
     setIsNavigating(true);
 
     if (isFirst) {
-      resetDraft();
       safeBack();
     } else {
       changeStep('back');
@@ -110,7 +110,6 @@ export default function NewDaruma() {
   const handleCancel = () => {
     if (isNavigating) return;
     setIsNavigating(true);
-    resetDraft();
     safeBack();
   };
 

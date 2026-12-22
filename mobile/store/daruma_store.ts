@@ -21,6 +21,8 @@ export interface DarumaDraft {
 
 interface DarumaState {
   darumas: Daruma[];
+  // false until the darumas were read from storage once (the widget waits for it, so it does not show the empty state)
+  loaded: boolean;
   draft: DarumaDraft;
 
   load: () => Promise<void>;
@@ -45,6 +47,7 @@ const DEFAULT_DRAFT: DarumaDraft = {
 
 export const useDarumaStore = create<DarumaState>((set, get) => ({
   darumas: [],
+  loaded: false,
   draft: DEFAULT_DRAFT,
 
   load: async () => {
@@ -56,7 +59,7 @@ export const useDarumaStore = create<DarumaState>((set, get) => ({
     if (changed || migrated.changed) {
       await repo.saveAll(darumas);
     }
-    set({ darumas });
+    set({ darumas, loaded: true });
   },
 
   add: async (daruma: Daruma) => {
@@ -85,7 +88,9 @@ export const useDarumaStore = create<DarumaState>((set, get) => ({
 
     await repo.add(newDaruma)
     const darumas = await repo.getAll()
-    set({ darumas, draft: DEFAULT_DRAFT })   //clean up draft after commit
+    // the draft stays until the flow is closed (app/daruma/new.tsx resets it on unmount);
+    // resetting it here would show the empty default daruma on the last step before the page changes
+    set({ darumas })
     return newDaruma.id
 
   },

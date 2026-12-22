@@ -1,7 +1,11 @@
 import { ThemeTransitionProvider } from '@/components/theme_transition';
 import { FONT } from '@/components/typography';
+import WidgetRenderer from '@/components/widget/widget_renderer';
+import { useDarumaStore } from '@/store/daruma_store';
 import { useIntroStore } from '@/store/intro_store';
 import { useUserStore } from '@/store/user_store';
+import { useWidgetStore } from '@/store/widget_store';
+import { WIDGET_RENDERING_AVAILABLE } from '@/utils/widget_bridge';
 // sets up i18n and the saved language before the first screen renders
 // (on web the routes are bundled lazily, so a screen with useTranslation can come before any other import of it)
 import '@/store/language_store';
@@ -48,6 +52,9 @@ export default function RootLayout() {
     Promise.all([
       useUserStore.getState().load(),
       useIntroStore.getState().load(),
+      useWidgetStore.getState().load(),
+      // also here (not only in the tabs): a tap on the widget can open a daruma directly, and the widget needs them
+      useDarumaStore.getState().load(),
     ])
       .catch((error) => console.error('Failed to load users:', error))
       .finally(() => setUsersLoaded(true));
@@ -72,6 +79,8 @@ export default function RootLayout() {
           {/* cross-fades the whole screen when dark/light mode changes */}
           <ThemeTransitionProvider>
             <ThemeProvider value={navigationTheme}>
+              {/* keeps the home screen widget picture up to date; first, so the screens cover it */}
+              {WIDGET_RENDERING_AVAILABLE && <WidgetRenderer />}
               {/* iOS swipe back: see constants/navigation.ts */}
               <Stack screenOptions={{ headerShown: false, gestureEnabled: NAVIGATION.swipeBack }} />
             </ThemeProvider>

@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, View } from "react-native";
+import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useState } from "react";
 import { router } from "expo-router";
 import { Text } from "@/components/typography";
@@ -14,6 +14,7 @@ import { useLanguageStore } from "@/store/language_store";
 import { LANGUAGES } from "@/constants/languages";
 import { CenterModal } from "@/components/modals/center_modal";
 import { resetApp } from "@/utils/reset_app";
+import { WIDGET_RENDERING_AVAILABLE } from "@/utils/widget_bridge";
 
 export default function Profile() {
   const { colors, scheme } = useTheme();
@@ -69,37 +70,60 @@ export default function Profile() {
             textColor={colors.text}
             tabColor={colors.card}
           />
-          <SwapText index={4} style={{ color: colors.text, fontSize: 24, marginBottom: 12, marginTop: 50 }}>{t("profile.widget.title")}</SwapText>
+          {/* home screen widget: which daruma it shows, how to add it (not on the web) */}
+          {WIDGET_RENDERING_AVAILABLE && (
+            <>
+              <SwapText index={4} style={{ color: colors.text, fontSize: 24, marginBottom: 12, marginTop: 50 }}>{t("profile.widget.title")}</SwapText>
+              <View style={{ gap: 8 }}>
+                <Pressable
+                  onPress={() => router.push("/widget_picker")}
+                  style={{ padding: 14, borderRadius: 12, backgroundColor: colors.primary }}
+                >
+                  <SwapText index={5} style={{ color: colors.background, fontSize: 16, textAlign: "center" }}>{t("widget.choose")}</SwapText>
+                </Pressable>
+                <Pressable
+                  onPress={() => router.push({ pathname: "/widget_tutorial", params: { os: Platform.OS === "ios" ? "ios" : "android" } })}
+                  style={{ padding: 14, borderRadius: 12, borderWidth: 2, borderColor: colors.text }}
+                >
+                  <SwapText index={6} style={{ color: colors.text, fontSize: 16, textAlign: "center" }}>{t("widget.tutorial_button")}</SwapText>
+                </Pressable>
+              </View>
+            </>
+          )}
 
           {/* Account at the very bottom */}
-          <SwapText index={5} style={{ color: colors.text, fontSize: 24, marginBottom: 12, marginTop: 50 }}>{t("profile.account.title")}</SwapText>
+          <SwapText index={7} style={{ color: colors.text, fontSize: 24, marginBottom: 12, marginTop: 50 }}>{t("profile.account.title")}</SwapText>
           {/* only in development: completed darumas (they unlock colors), a tap sets them back to 0 */}
+          {/*
           {__DEV__ && (
             <Pressable onPress={() => void updateCurrentUser({ completedDarumaCount: 0 })} style={{ padding: 12, borderRadius: 14, backgroundColor: colors.card, marginBottom: 8 }}>
               <Text style={{ color: colors.text, fontSize: 16 }}>Completed darumas: {completedCount} (tap to reset)</Text>
             </Pressable>
           )}
+          */}
           {/* intro again, the darumas stay */}
           <Pressable
             onPress={() => router.replace("/intro")}
             style={{ padding: 14, borderRadius: 12, borderWidth: 2, borderColor: colors.text }}
           >
-            <SwapText index={6} style={{ color: colors.text, fontSize: 16, textAlign: "center" }}>{t("profile.account.replay_intro")}</SwapText>
+            <SwapText index={8} style={{ color: colors.text, fontSize: 16, textAlign: "center" }}>{t("profile.account.replay_intro")}</SwapText>
           </Pressable>
           {/* deletes everything, after the warning below */}
           <Pressable
             onPress={() => setConfirmReset(true)}
             style={{ marginTop: 8, padding: 14, borderRadius: 12, borderWidth: 2, borderColor: colors.danger }}
           >
-            <SwapText index={7} style={{ color: colors.danger, fontSize: 16, textAlign: "center" }}>{t("profile.account.reset")}</SwapText>
+            <SwapText index={9} style={{ color: colors.danger, fontSize: 16, textAlign: "center" }}>{t("profile.account.reset")}</SwapText>
           </Pressable>
 
           {/* only in development: entry to the 3D test page */}
+          {/*
           {__DEV__ && (
             <Pressable onPress={() => router.push("/daruma/model_test")} style={{ marginTop: 50, padding: 12, borderRadius: 14, backgroundColor: colors.card }}>
               <Text style={{ color: colors.text, fontSize: 16 }}>3D Test</Text>
             </Pressable>
           )}
+            */}
 
         </View>
         <View style={{ height: 120 }} />
